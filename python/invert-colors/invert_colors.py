@@ -28,13 +28,13 @@ def invert_image(input_path, output_path):
                 r,g,b,a = img.split()
 
                 # Bring RGB together and remove the alpha channel
-                rgb_image = Image.merge('RGB',(r,g,b))
+                rgb_image = Image.merge('RGB', (r, g, b))
                 inverted_rgb = ImageOps.invert(rgb_image)
-                r2,g2,b2 = inverted_rgb.split()
-                inverted_img = Image.merge('RGBA',(r2,g2,b2,a))
+                r2, g2, b2 = inverted_rgb.split()
+                inverted_img = Image.merge('RGBA', (r2, g2, b2,a))
             else:
                 # Convert image to RGB before inverting
-                if img.mode not in ('L','RGB'):
+                if img.mode not in ('L', 'RGB'):
                     img = img.convert('RGB')
 
                 inverted_img = ImageOps.invert(img)
