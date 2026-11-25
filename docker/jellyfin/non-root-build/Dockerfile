@@ -1,19 +1,26 @@
-FROM ubuntu:24.04
+# Stage 1: Install Jellyfin
+FROM ubuntu:24.04 as builder
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends curl ca-certificates && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/* && \
-    groupadd appgroup && \
-    useradd -m -G appgroup appuser
+    apt-get clean \
+    rm -rf /var/lib/apt/lists/* \
+    groupadd jellyfin \
+    useradd -m -G jellyfin jellyfin \
+    curl -s https://repo.jellyfin.org/install-debuntu.sh - O && \
+    curl -s https://repo.jellyfin.org/install-debuntu.sh.sha256sum -O && \
+    sha256sum -c install-debuntu.sh.sha256sum
 
-USER appuser
+WORKDIR /build
 
-WORKDIR /home/appuser
+COPY 
 
-RUN mkdir Movies Music Books && \
-    curl -s https://repo.jellyfin.org/install-debuntu.sh | bash
+CMD ["/bin/bash","-c","[[ $(!!) == install-debuntu.sh: OK "]
 
-EXPOSE 8096/tcp
-EXPOSE 8920/tcp
-EXPOSE 7359/udp
+
+# Stage 2: Minimal Rootless Runtime
+FROM alpine:3.23
+
+COPY --from=builder /home/jellyfin
+
+EXPOSE 8096/tcp 8920/tcp 7359/udp
