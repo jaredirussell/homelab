@@ -5,7 +5,7 @@ metadata:
     app: frontend
   name: frontend
 spec:
-  replicas: 10
+  replicas: 5 
   selector:
     matchLabels:
       app: frontend
@@ -17,8 +17,6 @@ spec:
       containers:
       - image: nginx:1.30.6-alpine3.24
         name: nginx
-        # command: ["/bin/bash", "-c"]
-        # args: ["sleep 5; exit 1"]
   strategy:
     type: RollingUpdate
     rollingUpdate:
