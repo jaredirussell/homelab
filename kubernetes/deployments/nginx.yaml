@@ -10,3 +10,17 @@ spec:
   containers:
   - image: nginx
     name: nginx-yaml
+    volumeMounts:
+        - mountPath: /scratch
+          name: scratch-volume
+  - image: busybox
+    name: busybox
+    command: ["/bin/sh","-c"]
+    args: ["sleep 1000"]
+    volumeMounts:
+        - mountPath: /scratch
+          name: scratch-volume
+  volumes:
+    - name: scratch-volume
+      emptyDir: # a type of storage in k8s
+        sizeLimit: 500Mi
