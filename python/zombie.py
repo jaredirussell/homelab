@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+"""Induces a zombie process"""
+
 import os
 import time
 
