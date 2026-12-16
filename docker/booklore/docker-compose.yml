@@ -16,9 +16,9 @@ services:
     ports:
       - "6060:6060"
     volumes:
-      - ./data:/app/data
+      - ~/booklore/app/data:/app/data
       - ~/Documents/books:/books
-      - ./bookdrop:/bookdrop
+      - ~/booklore/bookdrop:/bookdrop
     healthcheck:
       test: wget -q -O - http://localhost:6060/api/v1/healthcheck
       interval: 60s
